@@ -1,0 +1,89 @@
+---
+title: California Tenant Rights RAG
+tagline: A civic-tech RAG pipeline for tenant law Q&A
+tech_stack: [React, Vite, FastAPI, ChromaDB, Sentence Transformers, Groq, Vercel, Hetzner]
+featured_image: /images/tenant-rag-hero.png
+links:
+  repo: https://github.com/RichardGabelman/ca-tenant-law-rag
+  live_demo: https://calitenantrights.richardgabelman.com
+---
+
+## Problem
+
+Many California tenants struggle to understand their legal rights and 
+the processes for addressing housing issues. Eviction procedures, 
+repair obligations, and other tenant protections are scattered across 
+dense statutory text that assumes prior legal knowledge. This RAG 
+system provides direct, cited access to that information through 
+natural-language queries.
+
+## Approach
+
+### System Architecture
+
+The system uses React for the frontend, FastAPI for the backend, 
+ChromaDB as the vector store, and the Groq API for response generation. 
+The frontend is deployed on Vercel; the backend runs on a self-managed 
+server, with CI/CD handled through GitHub Actions.
+
+Groq was chosen for its inference speed and cost-effectiveness (at the current scale, free!) compared to alternatives, while ChromaDB was selected due to its ease of integration and management within the existing stack.
+
+### Ingestion
+
+A set of custom Python scripts ingest California tenant law statutes 
+and regulations into ChromaDB. The pipeline:
+
+1. Processes a dataset of California state laws and regulations, 
+   isolating sections relevant to tenant rights
+2. Parses those sections into embeddable chunks with relevant metadata
+3. Generates a simple summary and a set of potential questions for 
+   each chunk using the Groq API
+4. Embeds the chunks, using Sentence Transformers, along with their 
+   summaries, generated questions, and metadata into ChromaDB for 
+   retrieval
+
+The summary-and-questions step exists because raw statutory text rarely 
+matches how someone actually phrases a question. Inclusion of this step improved the similiarity score of relevant user queries significantly (~20-30% increase), as a user asking "My heater has been broken for weeks and my landlord won't fix it" matches much more closely to a generated question than to the statute's formal language.
+
+### Usage
+
+Users describe their situation in plain language. The system:
+
+1. Encodes the query into the same vector space as the ingested 
+   content using Sentence Transformers
+2. Performs a cosine-similarity search against ChromaDB, retrieving 
+   the most relevant sections of California tenant law and 
+   deduplicating results by section number
+3. Feeds the retrieved sections into the Groq API as context, 
+   generating a response that cites the specific statutes and 
+   regulations it draws from
+
+The response is returned to the user alongside source cards for each 
+cited section, linking directly to the official text on California 
+Legislative Information.
+
+## Trade-offs
+
+- **State-level scope only.** Local ordinances and case law, which 
+  can add meaningful protections beyond state statute, are out of 
+  scope for this version, since per-jurisdiction ingestion would 
+  require a substantially different pipeline for each municipality.
+- **Free-tier Groq API.** Chosen for cost reasons, with the 
+  trade-off of rate limits on request volume and query complexity.
+- **No authentication layer.** The system currently has no 
+  auth/rate-limiting to prevent abuse, which is an acceptable risk at 
+  current traffic but would need to be addressed before any 
+  higher-visibility deployment.
+- **Static legal database.** Statutes and regulations require manual 
+  re-ingestion to stay current as there's no live sync with legislative 
+  updates.
+- **Retrieval accuracy depends on query quality.** Vague or unusually 
+  phrased queries can retrieve less relevant sections, and complex, 
+  multi-issue legal scenarios (e.g. overlapping eviction and repair 
+  disputes) are harder to disambiguate through similarity search alone.
+
+## Outcome
+
+The system is deployed and answering live queries at [https://www.richardgabelman.com/], retrieving 
+and citing relevant California tenant law in response to natural-language 
+questions about eviction, repairs, and related rights.
