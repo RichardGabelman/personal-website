@@ -1,0 +1,85 @@
+---
+title: Real-Time Collaborative Whiteboard
+tagline: A multiplayer canvas exploring real-time sync across server instances
+tech_stack: [React, Vite, Node.js, Express, Socket.io, Redis, PostgreSQL, Prisma, Docker, Nginx, Caddy, Hetzner, Vercel, Neon]
+featured_image: /images/whiteboard-hero.png
+links:
+  repo: https://github.com/RichardGabelman/real-time-whiteboard
+  live_demo: https://whiteboard.richardgabelman.com
+---
+
+## Problem
+
+Real-time collaboration is something most developers interact with 
+daily, Google Docs, Figma, Miro, etc..., but the mechanics underneath are 
+rarely explored firsthand. Keeping multiple users in sync across 
+unreliable connections, scaling that sync across multiple server 
+instances, and resolving the edge cases that emerge when people 
+interact simultaneously are problems worth understanding from the 
+inside out.
+
+## Approach
+
+### System Architecture
+
+**Real-Time Collaborative Whiteboard** is a full-stack multiplayer 
+canvas where users create boards, draw freely, place sticky notes, and 
+see each other's cursors live. Boards can be password-protected and 
+shared via link. Anyone with the URL can join and collaborate 
+instantly.
+
+The backend is a Node/Express API running as two server instances 
+behind an Nginx load balancer, using Socket.io for WebSocket 
+communication. Board state (strokes and sticky notes) is persisted 
+to PostgreSQL via Prisma, so joining a board loads its full history. 
+Sessions are lightweight: users claim a display name, receive a 
+session token, and that identity follows them across page refreshes 
+via localStorage.
+
+The frontend is built with React and Vite, using an HTML5 canvas for 
+drawing and CSS Modules for styling. Shared TypeScript types between 
+the client and server define the socket event payloads, catching 
+mismatches at compile time rather than at runtime.
+
+The frontend is deployed on Vercel; the backend runs in Docker 
+containers on a self-managed Hetzner VPS behind a Caddy reverse proxy 
+handling SSL automatically. The database is hosted on Neon's 
+serverless PostgreSQL platform.
+
+### Cross-Instance Sync
+
+The core technical challenge is real-time sync across multiple server 
+instances. A single Node.js server can broadcast Socket.io events to 
+all connected clients trivially, but once a load balancer distributes 
+users across two instances, a draw event from a user on instance A 
+never reaches a user on instance B.
+
+Redis pub/sub solves this: every instance publishes events to a shared 
+Redis channel and subscribes to receive them, so regardless of which 
+instance a user lands on, all events propagate to all connected 
+clients. This is the architecture that enables horizontal scaling 
+without users on different instances falling out of sync.
+
+### Usage
+
+A user enters a name, names the board, and optionally sets a password 
+to protect it. Anyone with the board link can join by entering their 
+name and the password, if one is set, no account creation required.
+
+## Trade-offs
+
+- **Lightweight session identity.** Sessions rely on a display name 
+  and token stored in localStorage rather than full user accounts, 
+  which keeps the join flow frictionless but means identity doesn't 
+  persist across devices or browsers.
+- **Password protection, not full access control.** Boards support a 
+  shared password rather than per-user permissions, so anyone with 
+  both the link and password has equal edit access to the board.
+
+## Outcome
+
+The system is deployed and running live at 
+[whiteboard.richardgabelman.com](https://whiteboard.richardgabelman.com), 
+supporting multiple concurrent boards with live cursors, sticky notes, 
+and drawing synced in real time across horizontally scaled server 
+instances.
