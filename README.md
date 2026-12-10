@@ -20,20 +20,20 @@
 <!-- PROJECT LOGO -->
 <br />
 <div align="center">
-  <a href="https://github.com/RichardGabelman/portfolio">
+  <a href="https://github.com/RichardGabelman/personal-website">
     <img src="public/favicon.svg" alt="Logo" width="80" height="80">
   </a>
 
-<h3 align="center">Portfolio</h3>
+<h3 align="center">Personal Website</h3>
 
   <p align="center">
-    Personal portfolio website built with React and CSS. Features project showcases with links to live demos and source code.
+    Personal website built with React and CSS. Features project showcases with links to live demos and source code.
     <br />
     <br />
     <br />
     <a href="https://richardgabelman.com">View Live</a>
     &middot;
-    <a href="https://github.com/RichardGabelman/portfolio/issues/new?labels=bug&template=bug-report---.md">Report Bug</a>
+    <a href="https://github.com/RichardGabelman/personal-website/issues/new?labels=bug&template=bug-report---.md">Report Bug</a>
   </p>
 </div>
 
@@ -127,22 +127,22 @@ Distributed under the GPL-3.0 License. See `LICENSE` for more information.
 
 Richard Gabelman - [@RichardGabelman](https://twitter.com/RichardGabelman) - richardgabelman@gmail.com
 
-Project Link: [https://github.com/RichardGabelman/portfolio](https://github.com/RichardGabelman/portfolio)
+Project Link: [https://github.com/RichardGabelman/personal-website](https://github.com/RichardGabelman/personal-website)
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 <!-- MARKDOWN LINKS & IMAGES -->
 <!-- https://www.markdownguide.org/basic-syntax/#reference-style-links -->
-[contributors-shield]: https://img.shields.io/github/contributors/RichardGabelman/portfolio.svg?style=for-the-badge
-[contributors-url]: https://github.com/RichardGabelman/portfolio/graphs/contributors
-[forks-shield]: https://img.shields.io/github/forks/RichardGabelman/portfolio.svg?style=for-the-badge
-[forks-url]: https://github.com/RichardGabelman/portfolio/network/members
-[stars-shield]: https://img.shields.io/github/stars/RichardGabelman/portfolio.svg?style=for-the-badge
-[stars-url]: https://github.com/RichardGabelman/portfolio/stargazers
-[issues-shield]: https://img.shields.io/github/issues/RichardGabelman/portfolio.svg?style=for-the-badge
-[issues-url]: https://github.com/RichardGabelman/portfolio/issues
-[license-shield]: https://img.shields.io/github/license/RichardGabelman/portfolio.svg?style=for-the-badge
-[license-url]: https://github.com/RichardGabelman/portfolio/blob/main/LICENSE
+[contributors-shield]: https://img.shields.io/github/contributors/RichardGabelman/personal-website.svg?style=for-the-badge
+[contributors-url]: https://github.com/RichardGabelman/personal-website/graphs/contributors
+[forks-shield]: https://img.shields.io/github/forks/RichardGabelman/personal-website.svg?style=for-the-badge
+[forks-url]: https://github.com/RichardGabelman/personal-website/network/members
+[stars-shield]: https://img.shields.io/github/stars/RichardGabelman/personal-website.svg?style=for-the-badge
+[stars-url]: https://github.com/RichardGabelman/personal-website/stargazers
+[issues-shield]: https://img.shields.io/github/issues/RichardGabelman/personal-website.svg?style=for-the-badge
+[issues-url]: https://github.com/RichardGabelman/personal-website/issues
+[license-shield]: https://img.shields.io/github/license/RichardGabelman/personal-website.svg?style=for-the-badge
+[license-url]: https://github.com/RichardGabelman/personal-website/blob/main/LICENSE
 [linkedin-shield]: https://img.shields.io/badge/-LinkedIn-black.svg?style=for-the-badge&logo=linkedin&colorB=555
 [linkedin-url]: https://linkedin.com/in/richard-gabelman
 [product-screenshot]: images/screenshot.png
