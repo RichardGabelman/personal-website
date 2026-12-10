@@ -1,24 +1,11 @@
-import { Link } from "react-router-dom";
-
 export const HomePage = () => (
   <section className="page home-page">
-    <p className="section-label">About</p>
     <h1 className="page-title">Hi, I&apos;m Richard Gabelman.</h1>
     <p className="page-lead">
-      CS grad from SDSU. I build full-stack web apps and care about technology
-      that&apos;s actually useful to people.
+      CS grad from SDSU. I build full-stack web applications and focus on
+      technology that serves people, with interests across software
+      engineering, civic tech, and government and politics.
     </p>
-    <div className="home-links">
-      <Link className="text-link" to="/projects">
-        Projects →
-      </Link>
-      <Link className="text-link" to="/open-source">
-        Open Source →
-      </Link>
-      <Link className="text-link" to="/writing">
-        Writing →
-      </Link>
-    </div>
     <nav className="contact-links" aria-label="Contact">
       <a className="contact-link" href="mailto:richardgabelman@gmail.com">
         Email

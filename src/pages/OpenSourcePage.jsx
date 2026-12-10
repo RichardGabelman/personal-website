@@ -2,7 +2,6 @@ import { openSource } from "../data/openSource.js";
 
 export const OpenSourcePage = () => (
   <section className="page open-source-page">
-    <p className="section-label">Open Source</p>
     <h1 className="page-title">Open Source</h1>
     <p className="page-lead">
       Selected contributions to open source projects.
