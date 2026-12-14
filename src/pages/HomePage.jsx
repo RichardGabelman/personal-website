@@ -1,6 +1,6 @@
 export const HomePage = () => (
   <section className="page home-page">
-    <h1 className="page-title">Hi, I&apos;m Richard Gabelman.</h1>
+    <h1 className="page-title">Hi, I&apos;m Richard Gabelman III.</h1>
     <p className="page-lead">
       CS grad from SDSU. I build full-stack web applications and focus on
       technology that serves people, with interests across software

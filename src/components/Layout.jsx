@@ -7,7 +7,7 @@ export const Layout = () => (
     <header className="site-header">
       <div className="site-header-inner">
         <Link className="site-title" to="/">
-          Richard Gabelman
+          Richard Gabelman <span className="name-suffix">III</span>
         </Link>
         <Nav />
       </div>
