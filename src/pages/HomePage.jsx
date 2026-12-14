@@ -7,7 +7,7 @@ export const HomePage = () => (
       engineering, civic tech, and government and politics.
     </p>
     <nav className="contact-links" aria-label="Contact">
-      <a className="contact-link" href="mailto:richardgabelman@gmail.com">
+      <a className="contact-link" href="mailto:hello@richardgabelman.com">
         Email
       </a>
       <a

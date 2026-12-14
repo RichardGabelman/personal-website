@@ -58,7 +58,7 @@ Distributed under the GPL-3.0 License. See `LICENSE` for more information.
 <!-- CONTACT -->
 ## Contact
 
-Richard Gabelman - [@RichardGabelman](https://twitter.com/RichardGabelman) - richardgabelman@gmail.com
+Richard Gabelman - [@RichardGabelman](https://twitter.com/RichardGabelman) - hello@richardgabelman.com
 
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
