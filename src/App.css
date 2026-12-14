@@ -7,6 +7,10 @@
   --color-accent: #722F37;
   --font-sans: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-serif: "Newsreader", Georgia, serif;
+  --text-body: 1rem;
+  --text-lead: 1.125rem;
+  --text-meta: 0.875rem;
+  --text-item: 1.35rem;
 }
 
 * {
@@ -46,6 +50,7 @@ button:focus-visible {
 
 .site-header {
   padding: 2.5rem 0 1.5rem;
+  border-bottom: 1px solid var(--color-rule);
 }
 
 .site-header-inner {
@@ -116,16 +121,17 @@ button:focus-visible {
   letter-spacing: -0.02em;
   line-height: 1.15;
   color: var(--color-text);
-  margin-bottom: 1rem;
+  margin-bottom: 0.75rem;
 }
 
 .page-lead {
   font-family: var(--font-sans);
-  font-size: 1rem;
+  font-size: var(--text-lead);
   font-weight: 400;
   color: var(--color-muted);
   max-width: 60ch;
-  line-height: 1.75;
+  line-height: 1.65;
+  margin-bottom: 2.25rem;
 }
 
 
@@ -174,7 +180,15 @@ button:focus-visible {
 }
 
 .project-entry {
-  padding: 2.25rem 0;
+  padding: 2.5rem 0;
+}
+
+.project-entry:first-child {
+  padding-top: 0;
+}
+
+.project-entry + .project-entry {
+  border-top: 1px solid var(--color-rule);
 }
 
 .project-title-row {
@@ -187,7 +201,7 @@ button:focus-visible {
 
 .project-title {
   font-family: var(--font-serif);
-  font-size: 1.35rem;
+  font-size: var(--text-item);
   font-weight: 500;
   letter-spacing: -0.01em;
   line-height: 1.25;
@@ -215,7 +229,7 @@ button:focus-visible {
 
 .project-description {
   font-family: var(--font-sans);
-  font-size: 0.95rem;
+  font-size: var(--text-body);
   color: var(--color-text);
   line-height: 1.7;
   max-width: 65ch;
@@ -224,7 +238,7 @@ button:focus-visible {
 
 .project-stack {
   font-family: var(--font-sans);
-  font-size: 0.9rem;
+  font-size: var(--text-meta);
   color: var(--color-muted);
   line-height: 1.6;
   margin-top: 0.5rem;
@@ -285,7 +299,7 @@ button:focus-visible {
 .oss-contribution-note {
   font-family: var(--font-sans);
   color: var(--color-muted);
-  font-size: 0.95rem;
+  font-size: var(--text-meta);
   margin-top: 0.25rem;
   line-height: 1.6;
 }
@@ -293,7 +307,7 @@ button:focus-visible {
 .footer {
   padding: 2rem 0 3rem;
   color: var(--color-muted);
-  font-size: 0.85rem;
+  font-size: var(--text-meta);
 }
 
 @media (max-width: 560px) {

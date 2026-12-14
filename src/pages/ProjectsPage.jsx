@@ -2,6 +2,11 @@ import { projects } from "../data/projects.js";
 
 export const ProjectsPage = () => (
   <section className="page projects-page">
+    <h1 className="page-title">Projects</h1>
+    <p className="page-lead">
+      Selected full-stack and applied machine learning projects, with source and
+      live links where available.
+    </p>
     <div className="projects-list">
       {projects.map((p) => (
         <article key={p.id} className="project-entry">
