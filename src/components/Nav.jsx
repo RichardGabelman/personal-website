@@ -14,8 +14,10 @@ export const Nav = () => (
     <NavLink to="/open-source" className={navLinkClass}>
       Open Source
     </NavLink>
+    {/* Writing is hidden from the nav until posts exist. To re-enable, restore:
     <NavLink to="/writing" className={navLinkClass}>
       Writing
     </NavLink>
+    The /writing route and WritingPage remain in place. */}
   </nav>
 );

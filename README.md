@@ -27,7 +27,7 @@
 <h3 align="center">Personal Website</h3>
 
   <p align="center">
-    Personal website built with React and CSS. Features projects, open source contributions, and writing.
+    Personal website built with React and CSS. Features projects and open source contributions.
     <br />
     <br />
     <br />
