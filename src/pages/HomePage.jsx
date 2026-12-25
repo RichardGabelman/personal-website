@@ -1,3 +1,5 @@
+import { ExternalLink } from "../components/ExternalLink.jsx";
+
 export const HomePage = () => (
   <section className="page home-page">
     <h1 className="page-title">Hi, I&apos;m Richard Gabelman III.</h1>
@@ -10,22 +12,18 @@ export const HomePage = () => (
       <a className="contact-link" href="mailto:hello@richardgabelman.com">
         Email
       </a>
-      <a
+      <ExternalLink
         className="contact-link"
         href="https://github.com/RichardGabelman"
-        target="_blank"
-        rel="noopener noreferrer"
       >
         GitHub
-      </a>
-      <a
+      </ExternalLink>
+      <ExternalLink
         className="contact-link"
         href="https://www.linkedin.com/in/richard-gabelman/"
-        target="_blank"
-        rel="noopener noreferrer"
       >
         LinkedIn
-      </a>
+      </ExternalLink>
     </nav>
   </section>
 );

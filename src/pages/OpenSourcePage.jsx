@@ -1,4 +1,5 @@
 import { openSource } from "../data/openSource.js";
+import { ExternalLink } from "../components/ExternalLink.jsx";
 
 export const OpenSourcePage = () => (
   <section className="page open-source-page">
@@ -11,22 +12,15 @@ export const OpenSourcePage = () => (
       {openSource.map((repo) => (
         <div key={repo.repoUrl} className="oss-repo">
           <h2 className="oss-repo-name">
-            <a href={repo.repoUrl} target="_blank" rel="noopener noreferrer">
-              {repo.repoName} ↗
-            </a>
+            <ExternalLink href={repo.repoUrl}>{repo.repoName}</ExternalLink>
           </h2>
           {repo.summary && <p className="oss-repo-summary">{repo.summary}</p>}
           <ul className="oss-contributions">
             {repo.contributions.map((c) => (
               <li key={c.url} className="oss-contribution">
-                <a
-                  className="oss-contribution-link"
-                  href={c.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
+                <ExternalLink className="oss-contribution-link" href={c.url}>
                   {c.title}
-                </a>
+                </ExternalLink>
                 {c.note && <p className="oss-contribution-note">{c.note}</p>}
               </li>
             ))}

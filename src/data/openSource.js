@@ -2,32 +2,30 @@ export const openSource = [
   {
     repoName: "HHS/simpler-grants-gov",
     repoUrl: "https://github.com/HHS/simpler-grants-gov",
-    summary: "Contributions to the U.S. HHS Simpler Grants Gov project.",
+    summary:
+      "Upstream contributions to the federal grants platform maintained by the U.S. Department of Health and Human Services.",
     contributions: [
       {
-        title: "Prevent unnecessary E2E test runs on main (Issue #9339)",
+        title: "Skip frontend E2E on main for docs and analytics-only changes",
         url: "https://github.com/HHS/simpler-grants-gov/pull/12399",
-        note: "CI/workflows: skip frontend E2E on main when changes are only docs/analytics.",
+        note: "CI/workflows. Avoids running the browser test suite on merges that only touch docs or analytics.",
       },
       {
-        title: "Fix paid contributor TOS typos (unticketed)",
+        title: "Fix typos in the paid contributor terms of service",
         url: "https://github.com/HHS/simpler-grants-gov/pull/12176",
-        note: "Docs cleanup in the paid contributor TOS.",
       },
       {
-        title: "Hide Storybook Sass deprecation warnings from dependencies (Issue #11577)",
+        title: "Hide Storybook Sass deprecation warnings from dependencies",
         url: "https://github.com/HHS/simpler-grants-gov/pull/11977",
-        note: "Storybook/Vite Sass config to reduce noisy dependency warnings.",
+        note: "Storybook and Vite config, so dependency warnings stop drowning out project output.",
       },
       {
-        title: "Delete unused Storybook stories and build landing page (Issue #11575)",
+        title: "Remove unused Storybook stories and add a Storybook landing page",
         url: "https://github.com/HHS/simpler-grants-gov/pull/11971",
-        note: "Storybook cleanup and landing page content updates.",
       },
       {
-        title: "Update Storybook story titles/file names to match components (Issue #11578)",
+        title: "Align Storybook story titles and file names with their components",
         url: "https://github.com/HHS/simpler-grants-gov/pull/11858",
-        note: "Storybook naming/alignment fixes.",
       },
     ],
   },

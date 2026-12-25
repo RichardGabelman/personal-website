@@ -2,6 +2,7 @@ export const projects = [
   {
     id: 1,
     title: "CA Tenant Rights RAG",
+    featured: true,
     description:
       "Makes California tenant law accessible in plain English. Describe your situation and get a cited AI-generated answer, pulled from the actual Civil Code via ChromaDB vector search and synthesized by a Groq LLM at query time.",
     stack: "Python · FastAPI · ChromaDB · Sentence Transformers · Groq · React · GitHub Actions",

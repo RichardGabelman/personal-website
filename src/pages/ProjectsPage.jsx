@@ -1,4 +1,5 @@
 import { projects } from "../data/projects.js";
+import { ExternalLink } from "../components/ExternalLink.jsx";
 
 export const ProjectsPage = () => (
   <section className="page projects-page">
@@ -7,39 +8,47 @@ export const ProjectsPage = () => (
       Selected projects, with source and live links where available.
     </p>
     <div className="projects-list">
-      {projects.map((p) => (
-        <article key={p.id} className="project-entry">
-          <div className="project-body">
-            <div className="project-title-row">
-              <h2 className="project-title">{p.title}</h2>
-              <div className="project-links">
-                {p.github && (
-                  <a
-                    className="project-link"
-                    href={p.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    GitHub
-                  </a>
-                )}
-                {p.live && (
-                  <a
-                    className="project-link"
-                    href={p.live}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Live
-                  </a>
-                )}
+      {projects.map((p) => {
+        const primaryUrl = p.live || p.github;
+
+        return (
+          <article
+            key={p.id}
+            className={`project-entry${p.featured ? " project-entry-featured" : ""}`}
+          >
+            <div className="project-body">
+              <div className="project-title-row">
+                <h2 className="project-title">
+                  {primaryUrl ? (
+                    <ExternalLink
+                      className="project-title-link"
+                      href={primaryUrl}
+                    >
+                      {p.title}
+                    </ExternalLink>
+                  ) : (
+                    p.title
+                  )}
+                </h2>
+                <div className="project-links">
+                  {p.github && (
+                    <ExternalLink className="project-link" href={p.github}>
+                      GitHub
+                    </ExternalLink>
+                  )}
+                  {p.live && (
+                    <ExternalLink className="project-link" href={p.live}>
+                      Live
+                    </ExternalLink>
+                  )}
+                </div>
               </div>
+              <p className="project-description">{p.description}</p>
+              <p className="project-stack">{p.stack}</p>
             </div>
-            <p className="project-description">{p.description}</p>
-            <p className="project-stack">{p.stack}</p>
-          </div>
-        </article>
-      ))}
+          </article>
+        );
+      })}
     </div>
   </section>
 );
